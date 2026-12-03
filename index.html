@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taco Cat · Storyboard</title>
+<meta name="description" content="Storyboard and key frames for Taco Cat, a short film for FLUX: In Production.">
+<style>
+  :root {
+    --bg: #071417;
+    --panel: #0d2226;
+    --line: #1d3d42;
+    --text: #e8eeee;
+    --muted: #9db3b5;
+    --amber: #f2a541;
+    --teal: #4fc3c9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, #0f2a2f 0%, var(--bg) 60%) fixed;
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 16px 64px; }
+  header { text-align: center; margin-bottom: 48px; }
+  .kicker { color: var(--teal); letter-spacing: .2em; text-transform: uppercase; font-size: 13px; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 10vw, 96px);
+    line-height: 1;
+    margin: 12px 0 8px;
+    color: var(--amber);
+  }
+  .mirror { display: block; font-size: 15px; color: var(--muted); letter-spacing: .3em; }
+  .logline {
+    max-width: 760px; margin: 28px auto 0;
+    font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-style: italic;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+  .frame { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .shot { position: relative; aspect-ratio: 16 / 9; background: #0a1b1e; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .placeholder {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background:
+      repeating-linear-gradient(115deg, rgba(79,195,201,.06) 0 2px, transparent 2px 18px),
+      linear-gradient(135deg, #0c2a30, #1a1408);
+    color: var(--muted); font-size: 13px; letter-spacing: .15em; text-transform: uppercase;
+  }
+  .has-img .placeholder { display: none; }
+  .num {
+    position: absolute; top: 10px; left: 10px; z-index: 1;
+    background: rgba(0,0,0,.6); color: var(--amber); font-weight: 700;
+    border-radius: 6px; padding: 2px 8px; font-size: 13px;
+  }
+  .body { padding: 16px 18px 18px; }
+  .body h2 { margin: 0 0 6px; font-size: 19px; }
+  .body p { margin: 0; color: var(--muted); }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--teal); font-size: 14px; }
+  details p { margin-top: 8px; font-size: 14px; color: var(--text); }
+  footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Storyboard · FLUX: In Production</div>
+    <h1>Taco Cat</h1>
+    <span class="mirror">reads the same both ways</span>
+    <p class="logline">A super-AI cat that reads tomorrow's news in a tachyon field can only send it backwards, and the medium who finally hears it the right way round has one night to stop the headline from coming true.</p>
+  </header>
+
+  <main class="grid" id="board"></main>
+
+  <footer>Taco Cat. A short film for FLUX: In Production.</footer>
+</div>
+
+<script>
+  const frames = [
+    {
+      title: "The field",
+      text: "The cat alone in a tachyon field, light running backwards around it.",
+      prompt: "Cinematic film still, wide shot. A sleek silver-and-copper tabby cat with faint circuit-like patterns in its fur and glowing amber eyes sits perfectly still at the center of a shimmering tachyon field in a dark void. Streaks of pale blue light race backward around the cat in long curved trails, like time running in reverse. Moody teal and amber palette, anamorphic lens, shallow depth of field, 35mm film grain, no text."
+    },
+    {
+      title: "Tomorrow's news",
+      text: "Newspaper pages from the future drift past, their print mirrored.",
+      prompt: "Cinematic film still, medium shot. The same silver-and-copper tabby cat with circuit-like fur and glowing amber eyes watches glowing newspaper pages drift past it inside a tachyon field; the printed columns on the pages are mirrored and reversed, ink glowing faintly blue. Teal and amber palette, anamorphic lens, 35mm film grain."
+    },
+    {
+      title: "The medium receives",
+      text: "In a candlelit parlor, ink writes itself backwards while the cat watches from the window.",
+      prompt: "Cinematic film still, interior night. An older medium with silver rings sits at a round table in a cluttered candlelit parlor, hands flat on a sheet of paper as dark ink writes itself backwards across it. In the rain-streaked window behind, the reflection of a silver-and-copper tabby cat with glowing amber eyes. Warm amber candlelight against teal shadows, anamorphic lens, 35mm film grain."
+    },
+    {
+      title: "The right way round",
+      text: "The medium holds a hand mirror to the page, and the message finally reads.",
+      prompt: "Cinematic film still, close-up. The medium's face lit by a single candle, eyes wide with realization, holding a small hand mirror up to a page of backwards ink so the message reads the right way round in the reflection. Shallow depth of field, teal and amber palette, anamorphic lens, 35mm film grain."
+    },
+    {
+      title: "Stop the press",
+      text: "Before dawn, the medium pulls the press lever and the pages freeze in the air.",
+      prompt: "Cinematic film still, wide shot, pre-dawn. A medium in a long coat pulls the stop lever of a huge roaring newspaper printing press; freshly printed pages hang frozen in mid-air around them as if time has paused. Industrial teal light with amber sparks, anamorphic lens, motion blur on the machinery, 35mm film grain."
+    },
+    {
+      title: "Taco Cat",
+      text: "Sunrise. The cat sits in the shop window, and the sign reads the same from both sides.",
+      prompt: "Cinematic film still, exterior at sunrise. The silver-and-copper tabby cat with glowing amber eyes sits in the front window of the medium's small parlor shop; gold hand-painted letters on the glass read TACO CAT, the same forwards and backwards, mirrored in a puddle on the street below. Warm amber sunrise against cool teal shadows, anamorphic lens, 35mm film grain."
+    }
+  ];
+
+  const board = document.getElementById("board");
+  frames.forEach((f, i) => {
+    const n = String(i + 1).padStart(2, "0");
+    const card = document.createElement("article");
+    card.className = "frame";
+    card.innerHTML = `
+      <div class="shot">
+        <span class="num">${n}</span>
+        <div class="placeholder">Key frame coming</div>
+      </div>
+      <div class="body">
+        <h2></h2>
+        <p class="text"></p>
+        <details><summary>FLUX prompt</summary><p class="prompt"></p></details>
+      </div>`;
+    card.querySelector("h2").textContent = f.title;
+    card.querySelector(".text").textContent = f.text;
+    card.querySelector(".prompt").textContent = f.prompt;
+
+    const shot = card.querySelector(".shot");
+    const img = new Image();
+    img.alt = `Frame ${n}: ${f.title}`;
+    img.onload = () => { shot.appendChild(img); shot.classList.add("has-img"); };
+    img.src = `frames/${n}.jpg`;
+    board.appendChild(card);
+  });
+</script>
+</body>
+</html>
