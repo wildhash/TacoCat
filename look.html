@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taco Cat · Look Book</title>
+<meta name="description" content="Character looks, palette, camera language and style frames for Taco Cat, a short film for FLUX: In Production.">
+<meta property="og:title" content="Taco Cat · Look Book">
+<meta property="og:description" content="Character looks and style frames for Taco Cat. Time runs backwards, and so does the light.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#071417">
+<style>
+  :root {
+    --bg: #071417; --panel: #0d2226; --line: #1d3d42;
+    --text: #e8eeee; --muted: #9db3b5; --amber: #f2a541; --teal: #4fc3c9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, #0f2a2f 0%, var(--bg) 60%) fixed;
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--teal); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+  nav { display: flex; gap: 20px; justify-content: center; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+  nav a { text-decoration: none; color: var(--muted); padding-bottom: 4px; }
+  nav a.on { color: var(--amber); border-bottom: 2px solid var(--amber); }
+  header { text-align: center; margin: 40px 0 56px; }
+  .kicker { color: var(--teal); letter-spacing: .2em; text-transform: uppercase; font-size: 13px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(44px, 9vw, 88px); line-height: 1; margin: 12px 0; color: var(--amber); }
+  .thesis { max-width: 760px; margin: 20px auto 0; font-family: Georgia, serif; font-size: 20px; font-style: italic; }
+  section { margin-top: 64px; }
+  h2 { font-family: Georgia, serif; font-size: 30px; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 24px; max-width: 760px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+  .sw { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .sw .chip { height: 84px; }
+  .sw div.t { padding: 10px 12px; font-size: 13px; }
+  .sw b { display: block; font-size: 14px; }
+  .sw code { color: var(--muted); }
+  .char { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 28px; }
+  @media (max-width: 820px) { .char { grid-template-columns: 1fr; } }
+  .char h3 { font-family: Georgia, serif; font-size: 26px; margin: 0 0 4px; color: var(--amber); }
+  .char .role { color: var(--teal); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+  .char dl { margin: 16px 0 0; display: grid; grid-template-columns: 110px 1fr; gap: 8px 14px; font-size: 15px; }
+  .char dt { color: var(--muted); }
+  .char dd { margin: 0; }
+  .anchor { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--amber); background: rgba(242,165,65,.06); font-size: 14px; }
+  .anchor span { display: block; color: var(--amber); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+  .sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+  .frame { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .shot { position: relative; background: #0a1b1e; overflow: hidden; }
+  .shot.wide { aspect-ratio: 2.39 / 1; }
+  .shot.sheet-cell { aspect-ratio: 4 / 5; border-radius: 8px; border: 1px solid var(--line); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; position: relative; z-index: 1; }
+  .placeholder {
+    position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 10px;
+    background: repeating-linear-gradient(115deg, rgba(79,195,201,.06) 0 2px, transparent 2px 18px), linear-gradient(135deg, #0c2a30, #1a1408);
+    color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .has-img .placeholder { display: none; }
+  .body { padding: 16px 18px 18px; }
+  .body h4 { margin: 0 0 6px; font-size: 18px; }
+  .body p { margin: 0; color: var(--muted); font-size: 15px; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--teal); font-size: 14px; }
+  details p { margin-top: 8px; font-size: 14px; color: var(--text) !important; }
+  .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .rule { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .rule h4 { margin: 0 0 6px; color: var(--amber); font-size: 16px; }
+  .rule p { margin: 0; color: var(--muted); font-size: 15px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+  .do, .dont { border-radius: 12px; padding: 18px; border: 1px solid var(--line); background: var(--panel); }
+  .do h4 { color: var(--teal); margin: 0 0 8px; } .dont h4 { color: #e0795a; margin: 0 0 8px; }
+  .do ul, .dont ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  footer { margin-top: 64px; text-align: center; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="./">Storyboard</a><a class="on" href="look.html">Look book</a></nav>
+
+  <header>
+    <div class="kicker">Look book · FLUX: In Production</div>
+    <h1>Taco Cat</h1>
+    <p class="thesis">Time runs backwards, and so does the light. Teal is the future leaking in; amber is the human warmth it is trying to reach. Every frame should read the same in a mirror.</p>
+  </header>
+
+  <section>
+    <h2>Palette</h2>
+    <p class="lead">Two temperatures and nothing in between. The tachyon field lives in cold teal and blue; the human world lives in candle amber. When the two meet in one frame, the story is happening.</p>
+    <div class="swatches" id="palette"></div>
+  </section>
+
+  <section>
+    <h2>Characters</h2>
+    <p class="lead">Start every prompt with the character's anchor line, word for word, so FLUX holds the same face, fur and wardrobe across shots. Generate the character sheet first, then use it as the reference image for every later shot.</p>
+    <div id="characters"></div>
+  </section>
+
+  <section>
+    <h2>Worlds</h2>
+    <p class="lead">Four places, each with its own light. The film moves from the coldest to the warmest.</p>
+    <div class="grid" id="worlds"></div>
+  </section>
+
+  <section>
+    <h2>Style frames</h2>
+    <p class="lead">Mood targets, not story beats. These set the bar for texture, light and lens before a single shot is cut.</p>
+    <div class="grid" id="styles"></div>
+  </section>
+
+  <section>
+    <h2>Camera and lens</h2>
+    <div class="rules" id="camera"></div>
+  </section>
+
+  <section>
+    <h2>Keeping it consistent</h2>
+    <div class="two">
+      <div class="do"><h4>Always</h4><ul>
+        <li>Open the prompt with the character anchor, then the shot, then the light.</li>
+        <li>End every prompt with the shared style tail below.</li>
+        <li>Lock one seed per character while you find the look, then keep it.</li>
+        <li>Use the approved character sheet as the reference image for every new shot.</li>
+        <li>Frame for 2.39:1, even when generating at 16:9, and crop in the edit.</li>
+      </ul></div>
+      <div class="dont"><h4>Never</h4><ul>
+        <li>Readable text anywhere except the TACO CAT window sign.</li>
+        <li>Daylight before the final scene.</li>
+        <li>Cartoon or anime styling on the cat; it is a real animal with something extra.</li>
+        <li>Neutral grey light. Every source is either teal or amber.</li>
+        <li>A blinking cat. It never blinks on camera.</li>
+      </ul></div>
+    </div>
+    <div class="anchor" style="margin-top:20px"><span>Shared style tail</span>Teal and amber palette, anamorphic lens, 2.39:1 framing, shallow depth of field, soft halation on highlights, 35mm film grain, cinematic film still, no captions, no watermark.</div>
+  </section>
+
+  <footer>Taco Cat. A short film for FLUX: In Production. <a href="./">Back to the storyboard</a></footer>
+</div>
+
+<script>
+  const palette = [
+    ["Deep Void", "#071417", "Backgrounds, the field at rest"],
+    ["Tachyon Teal", "#1f6f78", "Shadows, the future"],
+    ["Backward Light", "#7fd4f2", "Light trails, glowing ink"],
+    ["Candle Amber", "#f2a541", "Practical light, the medium"],
+    ["Ember", "#c4581c", "Sparks, warning, the press"],
+    ["Cat Silver", "#c9cfd1", "Fur, rings, highlights"],
+    ["Cat Copper", "#b87333", "Fur, sign gilding"]
+  ];
+  const characters = [
+    {
+      name: "The Cat", role: "Super-AI · sees tomorrow",
+      rows: [
+        ["Look", "Sleek silver-and-copper tabby, lean and young, with faint circuit-like lines in the fur that glow pale blue only inside the tachyon field."],
+        ["Eyes", "Amber, with a thin ring that turns slowly like a clock hand. The one place the cat shows thought."],
+        ["Movement", "Total stillness, then one precise move. Never playful, never cute."],
+        ["Tell", "It never blinks on camera."]
+      ],
+      anchor: "A sleek silver-and-copper tabby cat with faint circuit-like patterns in its fur and glowing amber eyes",
+      sheet: [
+        ["cat-front", "Three-quarter front"],
+        ["cat-profile", "Profile"],
+        ["cat-eyes", "Eye macro, clock ring"],
+        ["cat-field", "Fur glowing in the field"]
+      ],
+      sheetPrompt: "Character reference sheet on a plain deep teal background: four views of a sleek silver-and-copper tabby cat with faint circuit-like patterns in its fur and glowing amber eyes; three-quarter front, side profile, extreme close-up of one amber eye with a thin ring inside the iris, and the same cat with its fur lines glowing pale blue. Consistent lighting, studio photography, high detail, no text."
+    },
+    {
+      name: "The Medium", role: "Human · hears it right",
+      rows: [
+        ["Look", "Older, weathered, kind eyes behind reading glasses on a chain. Silver rings on almost every finger."],
+        ["Wardrobe", "Charcoal layered knits under a long oxblood wool coat. Hands always visible."],
+        ["Prop", "A small round hand mirror with a tarnished silver back: the key that unlocks the message."],
+        ["Light", "Always lit from below or the side by a single warm source."]
+      ],
+      anchor: "An older medium with weathered skin, reading glasses on a chain, silver rings on most fingers, wearing charcoal layered knits under a long oxblood wool coat",
+      sheet: [
+        ["medium-portrait", "Portrait, candlelit"],
+        ["medium-hands", "Hands and rings on backwards ink"],
+        ["medium-full", "Full length in the coat"],
+        ["medium-mirror", "The hand mirror"]
+      ],
+      sheetPrompt: "Character reference sheet on a plain dark background: four views of an older medium with weathered skin, reading glasses on a chain, silver rings on most fingers, wearing charcoal layered knits under a long oxblood wool coat; candlelit portrait, close-up of ringed hands resting on paper covered in backwards ink, full-length standing view, and a small round hand mirror with a tarnished silver back. Warm amber key light, consistent features, high detail, no text."
+    }
+  ];
+  const worlds = [
+    ["world-field", "The Tachyon Field", "A dark void where light runs backwards in long curved trails. Coldest place in the film.", "Cinematic film still, wide shot. An endless dark void with a faint reflective floor; streaks of pale blue light race backward in long curved trails toward a single point, like time running in reverse. No characters. Teal and cold blue only."],
+    ["world-parlor", "The Parlor", "Cluttered, candlelit, rain on the window. Warm against the cold outside.", "Cinematic film still, interior night. A cluttered fortune-teller's parlor: round table with a velvet cloth, dozens of half-melted candles, stacks of old newspapers, rain-streaked window glowing teal from the street outside. Warm amber candlelight against teal shadows. No people."],
+    ["world-press", "The Press Hall", "A huge industrial printing press before dawn. Noise, sparks, motion.", "Cinematic film still, wide shot, pre-dawn. The interior of an old industrial newspaper printing hall, a huge web press running, paper ribbons racing through rollers, sparks and steam in teal industrial light. No people, motion blur on the machinery."],
+    ["world-street", "The Street at Sunrise", "The only daylight in the film. Wet cobbles, a small shopfront, everything mirrored in puddles.", "Cinematic film still, exterior at sunrise. A quiet wet street of small old shopfronts, a large puddle in the foreground reflecting the buildings perfectly upside down, first warm sun breaking through cool teal shadows. No people, no readable signs."]
+  ];
+  const styles = [
+    ["style-reverse", "Backward light", "Light that moves the wrong way is the film's signature effect.", "Cinematic film still, close-up. A single drop of water rising back up from a puddle into the air, lit by pale blue light trails that curve backward, deep teal darkness behind. Macro lens, extremely shallow depth of field, soft halation, 35mm film grain."],
+    ["style-ink", "Mirror ink", "The message as an object: wet ink writing itself backwards.", "Cinematic film still, macro. Wet black ink forming backwards handwriting on aged paper, the strokes appearing in reverse order, a candle flame reflected in the wet ink. Warm amber light, extremely shallow depth of field, 35mm film grain."],
+    ["style-freeze", "The freeze", "The one moment time stops: pages hanging in the air.", "Cinematic film still, wide shot. Hundreds of freshly printed newspaper pages frozen in mid-air inside a dark industrial hall, sparks hanging still like stars, a single amber work light. Teal and amber, anamorphic lens, 35mm film grain."],
+    ["style-palindrome", "The palindrome", "Symmetry as the punchline: the world reads the same both ways.", "Cinematic film still, perfectly symmetrical composition. A shop window with gold hand-painted letters reading TACO CAT, reflected upside down in a still puddle so the image is mirrored top to bottom; a silver-and-copper tabby cat with glowing amber eyes sits exactly in the centre of the window. Warm sunrise against teal shadows, 35mm film grain."]
+  ];
+  const camera = [
+    ["Frame", "2.39:1 anamorphic. Wide shots leave the subject small and centred; the void is a character."],
+    ["Lens", "Anamorphic, shallow focus, oval bokeh, soft halation on every highlight."],
+    ["Motion", "Slow push-ins in the human world. In the field, the camera drifts backwards while light pulls the other way."],
+    ["Symmetry", "Mirror compositions whenever the message is read. The first and last shots of the film mirror each other."],
+    ["Texture", "35mm grain throughout, heavier in the field, lighter at sunrise."],
+    ["Sound cue", "Tape-reversed foley in the field: rain, pages and breath played backwards."]
+  ];
+
+  function slot(cls, slug, label) {
+    const shot = document.createElement("div");
+    shot.className = "shot " + cls;
+    shot.innerHTML = '<div class="placeholder"></div>';
+    shot.firstChild.textContent = label;
+    const img = new Image();
+    img.alt = label;
+    img.onload = () => { shot.appendChild(img); shot.classList.add("has-img"); };
+    img.src = "looks/" + slug + ".jpg";
+    return shot;
+  }
+  function card(slug, title, text, prompt) {
+    const el = document.createElement("article");
+    el.className = "frame";
+    el.appendChild(slot("wide", slug, "Style frame coming"));
+    const b = document.createElement("div");
+    b.className = "body";
+    b.innerHTML = '<h4></h4><p class="x"></p><details><summary>FLUX prompt</summary><p class="p"></p></details>';
+    b.querySelector("h4").textContent = title;
+    b.querySelector(".x").textContent = text;
+    b.querySelector(".p").textContent = prompt;
+    el.appendChild(b);
+    return el;
+  }
+
+  const pal = document.getElementById("palette");
+  palette.forEach(([n, hex, use]) => {
+    const s = document.createElement("div");
+    s.className = "sw";
+    s.innerHTML = '<div class="chip"></div><div class="t"><b></b><code></code><div class="u"></div></div>';
+    s.querySelector(".chip").style.background = hex;
+    s.querySelector("b").textContent = n;
+    s.querySelector("code").textContent = hex;
+    s.querySelector(".u").textContent = use;
+    pal.appendChild(s);
+  });
+
+  const chars = document.getElementById("characters");
+  characters.forEach(c => {
+    const el = document.createElement("article");
+    el.className = "char";
+    const left = document.createElement("div");
+    left.className = "sheet";
+    c.sheet.forEach(([slug, label]) => left.appendChild(slot("sheet-cell", slug, label)));
+    const right = document.createElement("div");
+    right.innerHTML = '<div class="role"></div><h3></h3><dl></dl><div class="anchor"><span>Anchor line</span><div class="a"></div></div><details><summary>Character sheet prompt</summary><p></p></details>';
+    right.querySelector(".role").textContent = c.role;
+    right.querySelector("h3").textContent = c.name;
+    const dl = right.querySelector("dl");
+    c.rows.forEach(([k, v]) => {
+      const dt = document.createElement("dt"); dt.textContent = k;
+      const dd = document.createElement("dd"); dd.textContent = v;
+      dl.append(dt, dd);
+    });
+    right.querySelector(".a").textContent = c.anchor;
+    right.querySelector("details p").textContent = c.sheetPrompt;
+    el.append(left, right);
+    chars.appendChild(el);
+  });
+
+  const w = document.getElementById("worlds");
+  worlds.forEach(x => w.appendChild(card(...x)));
+  const st = document.getElementById("styles");
+  styles.forEach(x => st.appendChild(card(...x)));
+
+  const cam = document.getElementById("camera");
+  camera.forEach(([t, d]) => {
+    const r = document.createElement("div");
+    r.className = "rule";
+    r.innerHTML = "<h4></h4><p></p>";
+    r.querySelector("h4").textContent = t;
+    r.querySelector("p").textContent = d;
+    cam.appendChild(r);
+  });
+</script>
+</body>
+</html>

@@ -64,11 +64,15 @@
   details { margin-top: 12px; }
   summary { cursor: pointer; color: var(--teal); font-size: 14px; }
   details p { margin-top: 8px; font-size: 14px; color: var(--text); }
+  nav { display: flex; gap: 20px; justify-content: center; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 24px; }
+  nav a { text-decoration: none; color: var(--muted); padding-bottom: 4px; }
+  nav a.on { color: var(--amber); border-bottom: 2px solid var(--amber); }
   footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav><a class="on" href="./">Storyboard</a><a href="look.html">Look book</a></nav>
   <header>
     <div class="kicker">Storyboard · FLUX: In Production</div>
     <h1>Taco Cat</h1>
