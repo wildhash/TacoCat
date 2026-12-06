@@ -102,6 +102,13 @@
   </section>
 
   <section>
+    <h2>Alternates: robotic cat</h2>
+    <p class="lead">An alternate take on the cat, kept beside the original rather than replacing it. Here the cat built itself, reads the future through scalar waves, and tells the medium directly instead of leaving backwards ink.</p>
+    <div id="alternates"></div>
+    <div class="grid" id="alt-scenes" style="margin-top:24px"></div>
+  </section>
+
+  <section>
     <h2>Worlds</h2>
     <p class="lead">Four places, each with its own light. The film moves from the coldest to the warmest.</p>
     <div class="grid" id="worlds"></div>
@@ -188,6 +195,28 @@
       sheetPrompt: "Character reference sheet on a plain dark background: four views of an older medium with weathered skin, reading glasses on a chain, silver rings on most fingers, wearing charcoal layered knits under a long oxblood wool coat; candlelit portrait, close-up of ringed hands resting on paper covered in backwards ink, full-length standing view, and a small round hand mirror with a tarnished silver back. Warm amber key light, consistent features, high detail, no text."
     }
   ];
+  const alternates = [
+    {
+      name: "The Robot Cat", role: "Alternate · self-assembled AI · tells the medium",
+      rows: [
+        ["Look", "A cat that built itself from salvaged brass clockwork, copper wire and pale ceramic plates. Its seams glow pale blue from inside."],
+        ["Antenna", "A small brass dish between the ears. It reads the future as scalar waves, drawn as rings of pale blue light."],
+        ["Voice", "It speaks to the medium directly, so the mystery shifts from decoding the message to whether anyone will believe it."],
+        ["Tell", "Loose parts still drift and click into place when it thinks hard."]
+      ],
+      anchor: "A self-assembled robotic cat built from salvaged brass clockwork, copper wire and pale ceramic plates, its seams lit from within by pale blue light, with a small dish-shaped scalar-wave antenna between its ears and glowing amber lens eyes",
+      sheet: [
+        ["robo-front", "Three-quarter front"],
+        ["robo-assembly", "Assembling itself in the field"],
+        ["robo-scalar", "Antenna reading scalar waves"],
+        ["robo-table", "On the parlor table"]
+      ],
+      sheetPrompt: "Character reference portrait, three-quarter front view. A self-assembled robotic cat built from salvaged brass clockwork, copper wire and pale ceramic plates, its seams lit from within by pale blue light, with a small dish-shaped scalar-wave antenna between its ears and glowing amber lens eyes, sitting upright on a plain deep teal background. Studio lighting with soft amber rim light, high detail, no text."
+    }
+  ];
+  const altScenes = [
+    ["robo-scene", "The robot cat tells the medium", "The alternate version of the parlor scene: no backwards ink, the cat says it straight.", "Cinematic film still, medium wide shot, interior night. A self-assembled robotic cat built from salvaged brass clockwork, copper wire and pale ceramic plates, its seams lit from within by pale blue light, with a small dish-shaped scalar-wave antenna between its ears and glowing amber lens eyes, sits on a round candlelit parlor table facing an older medium with weathered skin and silver rings, and speaks directly to them; concentric rings of pale blue scalar waves ripple outward from its antenna through the candle smoke. Warm amber candlelight against teal shadows, anamorphic lens, 35mm film grain, no text."]
+  ];
   const worlds = [
     ["world-field", "The Tachyon Field", "A dark void where light runs backwards in long curved trails. Coldest place in the film.", "Cinematic film still, wide shot. An endless dark void with a faint reflective floor; streaks of pale blue light race backward in long curved trails toward a single point, like time running in reverse. No characters. Teal and cold blue only."],
     ["world-parlor", "The Parlor", "Cluttered, candlelit, rain on the window. Warm against the cold outside.", "Cinematic film still, interior night. A cluttered fortune-teller's parlor: round table with a velvet cloth, dozens of half-melted candles, stacks of old newspapers, rain-streaked window glowing teal from the street outside. Warm amber candlelight against teal shadows. No people."],
@@ -226,7 +255,7 @@
     el.appendChild(slot("wide", slug, "Style frame coming"));
     const b = document.createElement("div");
     b.className = "body";
-    b.innerHTML = '<h4></h4><p class="x"></p><details><summary>FLUX prompt</summary><p class="p"></p></details>';
+    b.innerHTML = '<h4></h4><p class="x"></p><details><summary>FLUX 3.1 Image prompt</summary><p class="p"></p></details>';
     b.querySelector("h4").textContent = title;
     b.querySelector(".x").textContent = text;
     b.querySelector(".p").textContent = prompt;
@@ -246,8 +275,7 @@
     pal.appendChild(s);
   });
 
-  const chars = document.getElementById("characters");
-  characters.forEach(c => {
+  function renderChar(c, into) {
     const el = document.createElement("article");
     el.className = "char";
     const left = document.createElement("div");
@@ -266,8 +294,12 @@
     right.querySelector(".a").textContent = c.anchor;
     right.querySelector("details p").textContent = c.sheetPrompt;
     el.append(left, right);
-    chars.appendChild(el);
-  });
+    into.appendChild(el);
+  }
+  characters.forEach(c => renderChar(c, document.getElementById("characters")));
+  alternates.forEach(c => renderChar(c, document.getElementById("alternates")));
+  const as = document.getElementById("alt-scenes");
+  altScenes.forEach(x => as.appendChild(card(...x)));
 
   const w = document.getElementById("worlds");
   worlds.forEach(x => w.appendChild(card(...x)));
